@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your Favorite Santa Claus - Bringing high-end holiday magic to home visits, parties, and corporate events.">
+    <title>Your Favorite Santa | A Magical Christmas Experience</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Reenie+Beanie&display=swap" rel="stylesheet">
+
+    <!-- Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        holly: '#D42426',
+                        frosted: '#F8FAFC',
+                        champagne: '#F1E4C3',
+                        midnight: '#0F172A',
+                    },
+                    borderRadius: {
+                        '3xl': '32px',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        hand: ['Reenie Beanie', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F8FAFC;
+            cursor: none;
+            overflow-x: hidden;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .magic-cursor {
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #F1E4C3 0%, transparent 70%);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+        }
+        
+        .sparkle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        .sleigh-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+        }
+        
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .text-shadow-gold {
+            text-shadow: 0 2px 4px rgba(241, 228, 195, 0.5);
+        }
+    </style>
+</head>
+
+<body x-data="{ dream: '', sent: false }">
+
+    <!-- Magic Wand Cursor -->
+    <div id="cursor" class="magic-cursor"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center glass rounded-full px-8 py-3 shadow-lg">
+            <div class="flex items-center gap-3">
+                <img src="https://yourfavoritesantaclaus.com/wp-content/uploads/2026/02/—Pngtree—santa-clauses-set-for-christmas_5571348.png" alt="Logo" class="h-10 w-auto">
+                <span class="font-extrabold text-midnight tracking-tighter text-xl uppercase italic">Your Favorite Santa Claus</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8 font-semibold text-midnight">
+                <a href="#" class="hover:text-holly transition-colors">The Magic</a>
+                <a href="#" class="hover:text-holly transition-colors">Gallery</a>
+                <a href="#" class="hover:text-holly transition-colors">Booking</a>
+                <button class="bg-holly text-white px-6 py-2 rounded-full hover:scale-105 transition-transform shadow-md">Invite Santa</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 z-0 bg-[radial-gradient(circle_at_50%_50%,_rgba(241,228,195,0.2),_transparent_70%)]"></div>
+
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="space-y-6">
+                <h2 class="font-hand text-4xl text-holly animate-bounce">Hello there, little dreamer!</h2>
+                <h1 class="text-7xl lg:text-8xl font-extrabold text-midnight leading-none">
+                    More Than a Visit, <br>
+                    <span class="text-holly italic">A Memory.</span>
+                </h1>
+                <p class="text-xl text-slate-600 max-w-lg leading-relaxed">
+                    Step into a world where the spirit of Christmas is felt, not just seen. Whether it's a cozy home visit or a grand community gala, Santa brings the warmth of the North Pole to your doorstep.
+                </p>
+                <div class="flex gap-4 pt-4">
+                    <button class="bg-midnight text-white px-8 py-4 rounded-3xl font-bold text-lg hover:bg-holly transition-all shadow-xl">The Magic Awaits</button>
+                    <button class="border-2 border-midnight text-midnight px-8 py-4 rounded-3xl font-bold text-lg hover:bg-midnight hover:text-white transition-all">View Rates</button>
+                </div>
+            </div>
+
+            <div class="relative flex justify-center items-end h-full">
+                <!-- Hyper-realistic Santa Image Placeholder -->
+                <div class="relative z-10 transform transition-transform hover:scale-105 duration-700">
+                    <img src="https://yourfavoritesantaclaus.com/wp-content/uploads/2026/02/Group-1171275012-1.jpg" alt="Your Favorite Santa" class="rounded-3xl shadow-2xl border-[12px] border-white max-w-full h-auto">
+                    <div class="absolute -bottom-6 -right-6 bg-champagne p-6 rounded-3xl shadow-xl border border-white">
+                        <p class="font-hand text-3xl text-midnight">"I listen to dreams..."</p>
+                    </div>
+                </div>
+                <!-- Decorative background shape -->
+                <div class="absolute w-[120%] h-[80%] bg-holly/5 rounded-full -bottom-20 -z-10 blur-3xl"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sleigh Track Section -->
+    <section class="py-32 bg-midnight relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-24 bg-frosted rounded-b-[100px]"></div>
+
+        <div class="container mx-auto px-6 mb-20 text-center">
+            <h3 class="text-champagne font-hand text-4xl mb-4">Winding Down...</h3>
+            <h2 class="text-white text-5xl font-extrabold">The Magic Sleigh Path</h2>
+        </div>
+
+        <!-- Horizontal Scroll Path -->
+        <div class="relative flex gap-8 px-12 pb-24 overflow-x-auto scroll-container snap-x">
+
+            <!-- Path SVG Background (Fixed) -->
+            <svg class="absolute top-1/2 left-0 w-[2000px] h-2 opacity-20 pointer-events-none" viewBox="0 0 2000 2">
+                <path d="M0 1 Q 500 1 1000 1 T 2000 1" stroke="white" stroke-width="4" fill="transparent" stroke-dasharray="20, 20" />
+            </svg>
+
+            <!-- Card 1 -->
+            <div class="flex-shrink-0 w-[400px] snap-center">
+                <div class="glass p-10 rounded-3xl h-[500px] flex flex-col justify-between group hover:-translate-y-4 transition-transform duration-500">
+                    <div class="bg-holly w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg transform group-hover:rotate-12 transition-transform">
+                        <i data-lucide="home" class="text-white w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-3xl font-bold text-midnight mb-4">Happy Home Visits</h4>
+                        <p class="text-slate-600 leading-relaxed">A glowing, cozy experience where Santa visits your living room, tells stories, and creates a core memory for the little ones.</p>
+                    </div>
+                    <a href="#" class="text-holly font-bold flex items-center gap-2 group-hover:gap-4 transition-all italic underline">Reserve Date <i data-lucide="arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="flex-shrink-0 w-[400px] snap-center">
+                <div class="glass p-10 rounded-3xl h-[500px] flex flex-col justify-between group hover:-translate-y-4 transition-transform duration-500">
+                    <div class="bg-midnight w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg transform group-hover:-rotate-12 transition-transform">
+                        <i data-lucide="party-popper" class="text-champagne w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-3xl font-bold text-midnight mb-4">Kids' Christmas Parties</h4>
+                        <p class="text-slate-600 leading-relaxed">High-energy fun! Animated stories, magic tricks, and the most famous "Ho Ho Ho" in the tri-state area.</p>
+                    </div>
+                    <a href="#" class="text-holly font-bold flex items-center gap-2 italic underline">Book Event <i data-lucide="arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="flex-shrink-0 w-[400px] snap-center">
+                <div class="glass p-10 rounded-3xl h-[500px] flex flex-col justify-between group hover:-translate-y-4 transition-transform duration-500">
+                    <div class="bg-champagne w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg transform group-hover:rotate-12 transition-transform">
+                        <i data-lucide="camera" class="text-midnight w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-3xl font-bold text-midnight mb-4">Family Fun Photos</h4>
+                        <p class="text-slate-600 leading-relaxed">A professional photo setup with high-end lighting and props. Get that perfect, high-definition holiday card shot.</p>
+                    </div>
+                    <a href="#" class="text-holly font-bold flex items-center gap-2 italic underline">See Gallery <i data-lucide="arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="flex-shrink-0 w-[400px] snap-center">
+                <div class="glass p-10 rounded-3xl h-[500px] flex flex-col justify-between group hover:-translate-y-4 transition-transform duration-500">
+                    <div class="bg-holly w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg transform group-hover:-rotate-12 transition-transform">
+                        <i data-lucide="bell" class="text-white w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-3xl font-bold text-midnight mb-4">Business & Community</h4>
+                        <p class="text-slate-600 leading-relaxed">Sophisticated and professional. From corporate galas to city parades, Santa arrives with elegance and joy.</p>
+                    </div>
+                    <a href="#" class="text-holly font-bold flex items-center gap-2 italic underline">Partner With Us <i data-lucide="arrow-right"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- Gallery -->
+    <section id="gallery" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-5xl font-serif font-bold text-deepCrimson mb-16 text-center">Caught In The Moment</h2>
+            <div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+                <div class="overflow-hidden rounded-3xl group">
+                    <img src="https://yourfavoritesantaclaus.com/wp-content/uploads/2026/02/imgi_13_562312_9b3eb29e4e84463d9757f1ff86611d99mv2-1.png" class="w-full transform group-hover:scale-110 transition-transform duration-700" alt="Santa Joy">
+                </div>
+                <div class="overflow-hidden rounded-3xl group">
+                    <img src="https://yourfavoritesantaclaus.com/wp-content/uploads/2026/02/imgi_5_562312_a877bd2f7b2e43b9a5e9d9dcbcfa2785mv2-1-1.png" class="w-full transform group-hover:scale-110 transition-transform duration-700" alt="Santa Kids">
+                </div>
+                <div class="overflow-hidden rounded-3xl group">
+                    <img src="https://yourfavoritesantaclaus.com/wp-content/uploads/2026/02/imgi_9_562312_e1f44576a96e421290a9cabc9f10ec11mv2-2.png" class="w-full transform group-hover:scale-110 transition-transform duration-700" alt="Santa Kids">
+                </div>
+                <div class="overflow-hidden rounded-3xl group">
+                    <img src="https://yourfavoritesantaclaus.com/wp-content/uploads/2026/02/imgi_9_562312_e1f44576a96e421290a9cabc9f10ec11mv2-1.png" class="w-full transform group-hover:scale-110 transition-transform duration-700" alt="Santa Kids">
+                </div>
+                <div class="overflow-hidden rounded-3xl group">
+                    <img src="https://yourfavoritesantaclaus.com/wp-content/uploads/2026/02/imgi_12_562312_f0a6e43e5bdc45808c5d17de0a78f486mv2-1.png" class="w-full transform group-hover:scale-110 transition-transform duration-700" alt="Magic Decor">
+                </div>
+                <div class="overflow-hidden rounded-3xl group">
+                    <img src="https://yourfavoritesantaclaus.com/wp-content/uploads/2026/02/imgi_10_562312_27d0d09967694a3aa80880c1bcc0f02fmv2-1.png" class="w-full transform group-hover:scale-110 transition-transform duration-700" alt="Gift">
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Dream Listener Section -->
+    <section class="py-32 bg-frosted relative">
+        <div class="container mx-auto px-6 max-w-4xl text-center">
+            <h2 class="font-hand text-5xl text-holly mb-4">Listen closely...</h2>
+            <h3 class="text-4xl font-extrabold text-midnight mb-12">The Dream Listener</h3>
+
+            <div class="relative group" id="dream-container">
+                <div class="absolute -inset-4 bg-champagne/30 blur-2xl rounded-full transition-all group-hover:bg-holly/10"></div>
+                <div class="relative bg-white shadow-2xl rounded-[40px] p-2 flex items-center border border-slate-100">
+                    <input type="text" x-model="dream" placeholder="Type a dream to Santa..." class="w-full bg-transparent px-10 py-6 text-2xl font-medium focus:outline-none placeholder:text-slate-300">
+                    <button @click="triggerMagic" class="bg-holly text-white h-16 w-16 rounded-full flex items-center justify-center mr-2 hover:scale-110 transition-transform">
+                        <i data-lucide="sparkles"></i>
+                    </button>
+                </div>
+                <p class="mt-6 text-slate-400 italic">Santa reads every single one through the magic of the North Pole.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Postbox -->
+    <footer class="bg-midnight pt-32 pb-12 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-24 bg-frosted rounded-b-[100px]"></div>
+
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-20 items-center">
+            <div class="text-white space-y-8">
+                <h2 class="text-6xl font-extrabold leading-none text-shadow-gold">Write to <br><span class="text-holly italic">Santa’s Office</span></h2>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4 text-xl">
+                        <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center"><i data-lucide="mail" class="text-champagne"></i></div>
+                        <span>yourfavoritesantaclaus@gmail.com</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-xl">
+                        <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center"><i data-lucide="phone" class="text-champagne"></i></div>
+                        <span>970-210-1232</span>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <a href="#" class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center hover:bg-holly transition-colors"><i data-lucide="instagram"></i></a>
+                    <a href="#" class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center hover:bg-holly transition-colors"><i data-lucide="facebook"></i></a>
+                </div>
+            </div>
+
+            <!-- North Pole Postbox -->
+            <div class="relative bg-[#C21E22] p-12 rounded-3xl shadow-2xl border-t-8 border-white/20">
+                <div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-white px-6 py-2 rounded-full text-holly font-bold shadow-xl">
+                    NORTH POLE POST
+                </div>
+                <form class="space-y-6 pt-6" @submit.prevent="sent = true">
+                    <input type="text" placeholder="Your Name" class="w-full bg-white/10 border border-white/20 rounded-2xl px-6 py-4 text-white placeholder:text-white/50 focus:outline-none focus:bg-white/20 transition-all">
+                    <input type="email" placeholder="Email Address" class="w-full bg-white/10 border border-white/20 rounded-2xl px-6 py-4 text-white placeholder:text-white/50 focus:outline-none focus:bg-white/20 transition-all">
+                    <textarea placeholder="Your Message for Santa..." rows="4" class="w-full bg-white/10 border border-white/20 rounded-2xl px-6 py-4 text-white placeholder:text-white/50 focus:outline-none focus:bg-white/20 transition-all"></textarea>
+
+                    <button class="w-full bg-champagne text-midnight font-black py-5 rounded-2xl flex items-center justify-center gap-3 hover:scale-[1.02] active:scale-95 transition-all shadow-xl group overflow-hidden">
+                        <span x-text="sent ? 'Flying to Santa!' : 'Send to Santa'"></span>
+                        <i x-show="!sent" data-lucide="send" class="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                        <i x-show="sent" data-lucide="toy-brick" class="animate-bounce"></i>
+                    </button>
+                </form>
+
+                <!-- Sleigh shadow decoration -->
+                <div class="absolute -bottom-10 -right-10 opacity-10 pointer-events-none transform rotate-12">
+                    <i data-lucide="snowflake" class="w-48 h-48 text-white"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-32 pt-12 border-t border-white/10 text-center text-white/40 text-sm">
+            <p>&copy; 2024 Your Favorite Santa Claus. All Dreams Reserved. Designed for Holiday Magic.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Lucide Icons
+        lucide.createIcons();
+
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+
+            // Create mini sparkles on move
+            if (Math.random() > 0.85) {
+                createSparkle(e.clientX, e.clientY);
+            }
+        });
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            const size = Math.random() * 6 + 2;
+            sparkle.style.width = size + 'px';
+            sparkle.style.height = size + 'px';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            sparkle.style.opacity = '1';
+            sparkle.style.backgroundColor = ['#F1E4C3', '#FFFFFF', '#D42426'][Math.floor(Math.random() * 3)];
+            document.body.appendChild(sparkle);
+
+            gsap.to(sparkle, {
+                y: y + (Math.random() - 0.5) * 100,
+                x: x + (Math.random() - 0.5) * 100,
+                opacity: 0,
+                scale: 0,
+                duration: 1 + Math.random(),
+                onComplete: () => sparkle.remove()
+            });
+        }
+
+        // Dream Magic Animation
+        function triggerMagic() {
+            const container = document.getElementById('dream-container');
+            const rect = container.getBoundingClientRect();
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    createSparkle(
+                        rect.left + Math.random() * rect.width,
+                        rect.top + Math.random() * rect.height
+                    );
+                }, i * 20);
+            }
+            // Simple GSAP punch
+            gsap.fromTo(container, {
+                scale: 1
+            }, {
+                scale: 1.05,
+                duration: 0.1,
+                yoyo: true,
+                repeat: 1
+            });
+        }
+
+        // GSAP Parallax and Reveal
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.from('.snap-center', {
+            scrollTrigger: {
+                trigger: '.snap-center',
+                start: 'top 80%',
+            },
+            y: 100,
+            opacity: 0,
+            stagger: 0.2,
+            duration: 1,
+            ease: 'power3.out'
+        });
+
+        // Add magic wand cursor trail to Alpine global scope
+        window.triggerMagic = triggerMagic;
+    </script>
+</body>
+
+</html>
